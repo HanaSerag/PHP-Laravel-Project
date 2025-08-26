@@ -1,25 +1,35 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Edit Post
+        </h2>
+    </x-slot>
 
-@section('content')
-    <div class="container">
-        <h1>Edit Post</h1>
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
 
-        <form action="{{ route('posts.update', $post) }}" method="POST">
-            @csrf
-            @method('PUT')
-            
-            <label>Title:</label>
-            <input type="text" name="title" value="{{ old('title', $post->title) }}">
-            @error('title') <p style="color:red">{{ $message }}</p> @enderror
+                <form action="{{ route('posts.update', $post) }}" method="POST">
+                    @csrf
+                    @method('PUT')
 
-            <br>
+                    <div class="mb-4">
+                        <label class="block font-medium">Title:</label>
+                        <input type="text" name="title" value="{{ old('title', $post->title) }}" class="border rounded w-full px-3 py-2">
+                        @error('title') <p class="text-red-600">{{ $message }}</p> @enderror
+                    </div>
 
-            <label>Content:</label>
-            <textarea name="content">{{ old('content', $post->content) }}</textarea>
-            @error('content') <p style="color:red">{{ $message }}</p> @enderror
+                    <div class="mb-4">
+                        <label class="block font-medium">Content:</label>
+                        <textarea name="content" class="border rounded w-full px-3 py-2">{{ old('content', $post->content) }}</textarea>
+                        @error('content') <p class="text-red-600">{{ $message }}</p> @enderror
+                    </div>
 
-            <br>
-            <button type="submit">Update</button>
-        </form>
+                    <button type="submit" class="bg-green-500 text-white px-4 py-2 rounded">Update</button>
+                    <a href="{{ route('posts.index') }}" class="text-gray-700 ml-4">Cancel</a>
+                </form>
+
+            </div>
+        </div>
     </div>
-@endsection
+</x-app-layout>

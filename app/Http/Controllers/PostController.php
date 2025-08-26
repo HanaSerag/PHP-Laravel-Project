@@ -37,7 +37,7 @@ class PostController extends Controller
         Post::create([
             'title'   => $request->title,
             'content' => $request->content,
-    'user_id' => auth()->id() ?? 1, // 👈 كده لو مفيش login يحط 1
+            'user_id' => auth()->id(), // user & post together 
         ]);
 
         return redirect()->route('posts.index')->with('success', 'Post created successfully!');

@@ -1,10 +1,20 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ $post->title }}
+        </h2>
+    </x-slot>
 
-@section('content')
-    <div class="container">
-        <h1>{{ $post->title }}</h1>
-        <p>{{ $post->content }}</p>
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg p-6">
+                <p>{{ $post->content }}</p>
+                <small>By: {{ $post->user->name }}</small>
 
-        <a href="{{ route('posts.index') }}">Back to all posts</a>
+                <div class="mt-4">
+                    <a href="{{ route('posts.index') }}" class="text-blue-500">Back to all posts</a>
+                </div>
+            </div>
+        </div>
     </div>
-@endsection
+</x-app-layout>
